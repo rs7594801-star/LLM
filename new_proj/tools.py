@@ -9,18 +9,32 @@ from rich import print
 tavily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
 
 #creating our tool 
-@tool 
-def web_search (query : str) -> str : 
-    """search the web for recent and reloable information on a topic , titles  , urls and snippets """
-    results = tavily.search(query =  query , max_results = 5 )
+# @tool 
+# def web_search (query : str) -> str : 
+#     """search the web for recent and reloable information on a topic , titles  , urls and snippets """
+#     results = tavily.search(query =  query , max_results = 5 )
+#     out = []
+#     for r in results['results'] :
+#         out.append(
+#             f"Title: {r['title']}\nURL: {r['url']}\nSnippet: {r['content'][:300]}\r"
+#         )
+#     return "\n------\n".join(out)
+# print(web_search.invoke("what is the recent news of the war ?  "))
+from typing import Annotated
+from langchain.tools import tool
+
+@tool
+def web_search(
+    query: Annotated[str, "The search query string to look up on the web."]
+) -> str:
+    """Search the web for recent and reliable information on a topic (titles, URLs, and snippets)."""
+    results = tavily.search(query=query, max_results=5)
     out = []
-    for r in results['results'] :
+    for r in results["results"]:
         out.append(
-            f"Title: {r['title']}\nURL: {r['url']}\nSnippet: {r['content'][:300]}\r"
+            f"Title: {r['title']}\nURL: {r['url']}\nSnippet: {r['content'][:300]}"
         )
     return "\n------\n".join(out)
-print(web_search.invoke("what is the recent news of the war ?  "))
-
 
 
 
