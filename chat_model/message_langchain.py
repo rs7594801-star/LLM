@@ -1,6 +1,6 @@
 from dotenv import load_dotenv
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_mistralai import ChatMistralAI
-from langchain_core.messages import AIMessage, SystemMessage, HumanMessage
 
 load_dotenv()
 
