@@ -80,6 +80,7 @@
 
 
 from agents import writer_chain, build_reader_agent, build_search_agent, critic_chain
+from tools import save_research_pdf
 
 
 def run_research_pipeline(topic: str) -> dict:
@@ -143,9 +144,26 @@ def run_research_pipeline(topic: str) -> dict:
     })
     print("\nCRITIC REPORT:\n", state["feedback"])
 
+    # return state
+# Step 5: PDF Export Tool
+    print("\n" + "=" * 50)
+    print("Step 5 - Generating structured PDF report...")
+    print("=" * 50)
+
+    state["pdf_path"] = save_research_pdf.invoke({
+        "topic": topic,
+        "report": state["report"],
+        "feedback": state["feedback"],
+        "scraped_content": state["scraped_content"],
+        "search_results": state["search_results"],
+    })
+    print("\n", state["pdf_path"])
+
     return state
 
 
 if __name__ == "__main__":
     topic = input("\nEnter a research topic: ")
     run_research_pipeline(topic)
+
+
